@@ -1,0 +1,321 @@
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            width: 90%;
+            max-width: 800px;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #fdbb2d;
+            margin-bottom: 20px;
+            font-size: 2.8rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        h2 {
+            color: #fdbb2d;
+            margin: 20px 0;
+            font-size: 1.8rem;
+        }
+        
+        p {
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+        
+        .screen {
+            display: none;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .theme-card {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f);
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .theme-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(135deg, #b21f1f, #fdbb2d);
+        }
+        
+        .theme-card i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .btn {
+            background: linear-gradient(to right, #1a2a6c, #b21f1f);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 15px 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(to right, #b21f1f, #fdbb2d);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(to right, #4A00E0, #8E2DE2);
+        }
+        
+        .game-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px 0;
+        }
+        
+        .hangman-container {
+            margin: 20px 0;
+            position: relative;
+            width: 300px;
+            height: 300px;
+        }
+        
+        #hangman-canvas {
+            border: 2px solid #fdbb2d;
+            border-radius: 10px;
+            background-color: #fff;
+        }
+        
+        .word-display {
+            font-size: 2rem;
+            letter-spacing: 10px;
+            margin: 30px 0;
+            font-weight: bold;
+            color: #fdbb2d;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .keyboard {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+            max-width: 600px;
+        }
+        
+        .letter {
+            background: linear-gradient(to bottom, #1a2a6c, #2c3e99);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+        
+        .letter:hover:not(:disabled) {
+            background: linear-gradient(to bottom, #b21f1f, #fdbb2d);
+            transform: translateY(-3px);
+        }
+        
+        .letter:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .used {
+            background: linear-gradient(to bottom, #555, #777);
+            color: #ccc;
+        }
+        
+        .hint-container {
+            margin: 20px 0;
+        }
+        
+        .hint {
+            font-style: italic;
+            color: #fdbb2d;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .result-container {
+            text-align: center;
+        }
+        
+        .score {
+            font-size: 3rem;
+            color: #fdbb2d;
+            margin: 20px 0;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .message {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: #fff;
+        }
+        
+        .word-reveal {
+            font-size: 2rem;
+            color: #fdbb2d;
+            margin: 20px 0;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+        
+        .lives {
+            font-size: 1.5rem;
+            color: #ff6b6b;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        
+        .difficulty-selector {
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .difficulty-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .difficulty-btn {
+            background: linear-gradient(to right, #4A00E0, #8E2DE2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .difficulty-btn.active {
+            background: linear-gradient(to right, #b21f1f, #fdbb2d);
+            box-shadow: 0 0 15px rgba(253, 187, 45, 0.5);
+        }
+        
+        .difficulty-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .letter-hint {
+            background: linear-gradient(to right, #fdbb2d, #b21f1f);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+        
+        .letter-hint:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .hint-counter {
+            font-size: 1rem;
+            color: #fdbb2d;
+            margin-top: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .theme-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .keyboard {
+                grid-template-columns: repeat(6, 1fr);
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .word-display {
+                font-size: 1.5rem;
+                letter-spacing: 5px;
+            }
+            
+            .difficulty-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .keyboard {
+                grid-template-columns: repeat(5, 1fr);
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+            
+            .letter {
+                padding: 10px;
+                font-size: 1rem;
+            }
+        }
+   

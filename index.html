@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeu du Pendu avec Indices</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Écran d'accueil -->
+        <div id="welcome-screen" class="screen active">
+            <h1>Jeu du Pendu</h1>
+            <p>Devinez le mot mystère en proposant des lettres. Mais attention, vous n'avez que 7 chances!</p>
+            <p>Choisissez une catégorie pour commencer à jouer.</p>
+            <button id="start-btn" class="btn">Commencer</button>
+        </div>
+        
+        <!-- Sélection de thème -->
+        <div id="theme-screen" class="screen">
+            <h2>Choisissez une catégorie</h2>
+            <div class="theme-grid">
+                <div class="theme-card" data-theme="animaux">
+                    <i>🐾</i>
+                    <h3>Animaux</h3>
+                    <p>Découvrez des animaux du monde entier</p>
+                </div>
+                <div class="theme-card" data-theme="pays">
+                    <i>🌎</i>
+                    <h3>Pays</h3>
+                    <p>Testez vos connaissances géographiques</p>
+                </div>
+                <div class="theme-card" data-theme="nourriture">
+                    <i>🍕</i>
+                    <h3>Nourriture</h3>
+                    <p>De délicieux mots à deviner</p>
+                </div>
+                <div class="theme-card" data-theme="informatique">
+                    <i>💻</i>
+                    <h3>Informatique</h3>
+                    <p>Termes techniques et jargon du numérique</p>
+                </div>
+                <div class="theme-card" data-theme="fruits">
+                    <i>🍎</i>
+                    <h3>Fruits</h3>
+                    <p>Juteux et vitaminés</p>
+                </div>
+                <div class="theme-card" data-theme="sciences">
+                    <i>🔬</i>
+                    <h3>Sciences</h3>
+                    <p>Termes scientifiques variés</p>
+                </div>
+                <div class="theme-card" data-theme="sports">
+                    <i>🏀</i>
+                    <h3>Sports</h3>
+                    <p>Activites sportives et équipements</p>
+                </div>
+                <div class="theme-card" data-theme="metiers">
+                    <i>💼</i>
+                    <h3>Métiers</h3>
+                    <p>Professions et carrières</p>
+                </div>
+            </div>
+            
+            <div class="difficulty-selector">
+                <h3>Choisissez le niveau de difficulté</h3>
+                <div class="difficulty-buttons">
+                    <button class="difficulty-btn active" data-difficulty="easy">Facile</button>
+                    <button class="difficulty-btn" data-difficulty="medium">Moyen</button>
+                    <button class="difficulty-btn" data-difficulty="hard">Difficile</button>
+                </div>
+            </div>
+            
+            <button id="back-btn" class="btn btn-secondary">Retour</button>
+        </div>
+        
+        <!-- Écran de jeu -->
+        <div id="game-screen" class="screen">
+            <h2 id="theme-title">Jeu du Pendu</h2>
+            <div class="game-container">
+                <div class="hangman-container">
+                    <canvas id="hangman-canvas" width="280" height="280"></canvas>
+                </div>
+                <div class="lives" id="lives">Vies restantes: 7</div>
+                <div class="word-display" id="word-display"></div>
+                <div class="hint-container">
+                    <div class="hint" id="hint"></div>
+                    <button id="letter-hint-btn" class="letter-hint">Révéler une lettre (3 restants)</button>
+                    <div class="hint-counter" id="hint-counter"></div>
+                </div>
+                <div class="keyboard" id="keyboard"></div>
+            </div>
+            <button id="hint-btn" class="btn">Indice contextuel</button>
+            <button id="quit-game-btn" class="btn btn-secondary">Quitter</button>
+        </div>
+        
+        <!-- Écran de résultats -->
+        <div id="result-screen" class="screen">
+            <h2>Résultat</h2>
+            <div class="score" id="score"></div>
+            <div class="message" id="message"></div>
+            <div class="word-reveal" id="word-reveal"></div>
+            <button id="play-again-btn" class="btn">Rejouer</button>
+            <button id="theme-select-btn" class="btn btn-secondary">Changer de catégorie</button>
+        </div>
+    </div>
+
+   <script src="script.js"></script>
+</body>
+</html>
